@@ -84,6 +84,17 @@ test("extracts the article body", () => {
   assert.ok(!article.blocks.some((b) => b.text.includes("Copyright")));
 });
 
+test("reader rules rewrite benchmark framing when the publisher omits document tags", async () => {
+  const title = "Claude Code sabotage: preliminary benchmarking";
+  const html = `<!doctype html><meta charset="utf-8"><title>${title}</title>
+    <h1>${title}</h1><p>Those are the two things the sabotage claim turns on. With that framing the kernels came out worse.</p>`;
+  const article = extractArticle(html, "https://example.com/benchmark");
+  const result = await dedoomArticle(article, { mode: "rules" });
+  assert.equal(result.originalTitle, title);
+  assert.equal(result.title, "Claude Code’s GPU kernel performance under model-training framing: preliminary benchmarking");
+  assert.ok(result.blocks.some((block) => block.text.includes("the claim of intentional degradation turns on")));
+});
+
 test("reader extraction and rules preserve direct quotations", async () => {
   const html = '<html><head><title>AI story</title></head><body><article><p>She said <q>the model is misaligned</q>. Outside, the model is misaligned. This paragraph includes enough ordinary reporting context for article extraction: researchers described the test setup, the company published its methodology, and independent reviewers examined the results before publication.</p><blockquote><p>The model is misaligned.</p></blockquote></article></body></html>';
   const article = extractArticle(html, "https://example.com/quotes");

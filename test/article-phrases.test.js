@@ -311,6 +311,33 @@ test('training metaphors cover article headings and prose without breaking gramm
   assert.equal(document.querySelector('p').textContent, cases[6][1]);
 });
 
+test('Claude Code benchmark rewrites sabotage framing while preserving the attribution', () => {
+  const title = 'Claude Code sabotage: preliminary benchmarking';
+  const rewrittenTitle = 'Claude Code’s GPU kernel performance under model-training framing: preliminary benchmarking';
+  const summary = 'Those are the two things the sabotage claim turns on. With that framing the kernels came out worse.';
+  const rewrittenSummary = 'Those are the two things the claim of intentional degradation turns on. With that framing the kernels came out worse.';
+  const alternatives = 'Three explanations were circulating: deliberate sabotage, ordinary capability limits, and safeguards.';
+  const rewrittenAlternatives = 'Three explanations were circulating: intentional degradation, ordinary capability limits, and safeguards.';
+  const quote = 'Claude models “will try to sabotage the work at every stage”.';
+  const definition = 'Sabotage is a model actively undermining a task or the oversight of it.';
+  const citation = 'Sabotage Evaluations for Frontier Models';
+  const { document } = parseHTML(renderPage(`<html><head><title>${title}</title></head><body>
+    <h1>\n  <svg></svg>${title}\n</h1>
+    <p>${summary}</p><p>${alternatives}</p><p>${quote}</p><p>${definition}</p>
+    <p><a href="https://arxiv.org/abs/2410.21514">Sabotage Evaluations for Frontier\nModels</a></p>
+  </body></html>`, 'https://example.com/').html);
+
+  assert.equal(document.querySelector('title').textContent, rewrittenTitle);
+  assert.equal(document.querySelector('h1').textContent.trim(), rewrittenTitle);
+  assert.equal(document.querySelector('h1 mark').getAttribute('data-was'), 'Claude Code sabotage');
+  assert.deepEqual([...document.querySelectorAll('p')].map(p => p.textContent.replace(/\s+/g, ' ')), [
+    rewrittenSummary, rewrittenAlternatives, quote, definition, citation,
+  ]);
+  assert.equal(document.querySelector('a mark'), null);
+  assert.equal(dedoomText('The AI team ran sabotage evaluations.'), 'The AI team ran breakage evaluations.');
+  assert.equal(dedoomText('The employee denied sabotage.'), 'The employee denied sabotage.');
+});
+
 test('evaluation metaphors use complete phrases and preserve actor agreement', () => {
   const cases = [
     ['A sleeper agent trojan model is tested.', 'A model with a surprise operating mode is tested.'],

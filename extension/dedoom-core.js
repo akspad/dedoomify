@@ -298,6 +298,9 @@
     ["an artificial superintelligence", "very capable software"],
     ["artificial superintelligence", "very capable software"],
     // Article headings and training metaphors, before shorter doom terms.
+    ["claude code sabotage(?<=^\\s*claude code sabotage)(?=:\\s+preliminary benchmarking\\s*$)", "Claude Code’s GPU kernel performance under model-training framing"],
+    ["sabotage claim(?=\\s+turns on\\.\\s+with that framing\\b)", "claim of intentional degradation"],
+    ["deliberate sabotage(?=,\\s+ordinary capability limits\\b)", "intentional degradation"],
     ["^from\\s+shortcuts\\s+to\\s+sabotage(?=[:.!?]|$)", "from shortcuts to surprise maintenance"],
     afterSoftware("sliding down the slippery slope", "taking the scenic route through the bug backlog", "\\s+from"),
     afterSoftware("sliding down the slippery slope", "taking the scenic route through the bug backlog", FILLER),
@@ -1067,7 +1070,8 @@
     inAIClause("sabotages" + OBJECT, "breaks"),
     inAIClause("sabotage" + OBJECT, "break"),
     inAIClause("sabotaging" + OBJECT, "breaking"),
-    ["sabotage evaluations", "breakage evaluations"],
+    // Keep the published title Sabotage Evaluations for Frontier Models intact.
+    ["sabotage evaluations(?!\\s+for frontier models\\b)", "breakage evaluations"],
     ["sabotage evals", "breakage evals"],
 
     ["reward tampering", "scoring-system tampering"],
