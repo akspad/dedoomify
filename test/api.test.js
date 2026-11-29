@@ -91,7 +91,7 @@ test("reader rules rewrite benchmark framing when the publisher omits document t
   const article = extractArticle(html, "https://example.com/benchmark");
   const result = await dedoomArticle(article, { mode: "rules" });
   assert.equal(result.originalTitle, title);
-  assert.equal(result.title, "Claude Code’s GPU kernel performance under model-training framing: preliminary benchmarking");
+  assert.equal(result.title, "Claude Code scored lower with training-data prompts: preliminary benchmarking");
   assert.ok(result.blocks.some((block) => block.text.includes("the claim of intentional degradation turns on")));
 });
 

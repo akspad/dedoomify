@@ -298,9 +298,10 @@
     ["an artificial superintelligence", "very capable software"],
     ["artificial superintelligence", "very capable software"],
     // Article headings and training metaphors, before shorter doom terms.
-    ["claude code sabotage(?<=^\\s*claude code sabotage)(?=:\\s+preliminary benchmarking\\s*$)", "Claude Code’s GPU kernel performance under model-training framing"],
+    ["sabotage(?<=^\\s*claude code sabotage)(?=:\\s+preliminary benchmarking\\s*$)", "scored lower with training-data prompts"],
     ["sabotage claim(?=\\s+turns on\\.\\s+with that framing\\b)", "claim of intentional degradation"],
     ["deliberate sabotage(?=,\\s+ordinary capability limits\\b)", "intentional degradation"],
+    ["sabotage(?=\\s+is a model actively undermining a task\\b)", "intentional interference"],
     ["^from\\s+shortcuts\\s+to\\s+sabotage(?=[:.!?]|$)", "from shortcuts to surprise maintenance"],
     afterSoftware("sliding down the slippery slope", "taking the scenic route through the bug backlog", "\\s+from"),
     afterSoftware("sliding down the slippery slope", "taking the scenic route through the bug backlog", FILLER),
