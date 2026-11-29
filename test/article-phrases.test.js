@@ -343,6 +343,23 @@ test('Claude Code benchmark rewrites sabotage framing while preserving the attri
   assert.equal(dedoomText('The employee denied sabotage.'), 'The employee denied sabotage.');
 });
 
+test('revised Claude Code benchmark rewrites the motivating concerns in context', () => {
+  const title = 'Does Task Framing Change How Claude Code Works? A Preliminary Study';
+  const summary = 'Motivated by recent discussions of AI research sabotage, we ran a preliminary experiment to see whether task framing changes how Claude Code works.';
+  const results = 'A note on terminology: sabotage and sandbagging are the concerns that motivated this experiment.';
+  const { document } = parseHTML(renderPage(`<html><body><h1>${title}</h1>
+    <p>${summary}</p><p>${results}</p>
+  </body></html>`, 'https://example.com/').html);
+
+  assert.equal(document.querySelector('h1').textContent, title);
+  const [summaryMark, resultsMark] = document.querySelectorAll('mark[data-was]');
+  assert.equal(summaryMark.getAttribute('data-was'), 'AI research sabotage');
+  assert.equal(summaryMark.textContent, 'AI models interfering with research');
+  assert.equal(resultsMark.getAttribute('data-was'), 'sabotage and sandbagging');
+  assert.equal(resultsMark.textContent, 'intentional interference and deliberate underperformance');
+  assert.equal(dedoomText('The author wrote, “' + results + '”'), 'The author wrote, “' + results + '”');
+});
+
 test('evaluation metaphors use complete phrases and preserve actor agreement', () => {
   const cases = [
     ['A sleeper agent trojan model is tested.', 'A model with a surprise operating mode is tested.'],

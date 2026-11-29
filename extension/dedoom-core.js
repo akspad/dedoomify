@@ -302,6 +302,8 @@
     ["sabotage claim(?=\\s+turns on\\.\\s+with that framing\\b)", "claim of intentional degradation"],
     ["deliberate sabotage(?=,\\s+ordinary capability limits\\b)", "intentional degradation"],
     ["sabotage(?=\\s+is a model actively undermining a task\\b)", "intentional interference"],
+    ["AI research sabotage(?=,\\s+we ran a preliminary experiment\\b)", "AI models interfering with research"],
+    ["sabotage and sandbagging(?=\\s+are the concerns that motivated this experiment\\b)", "intentional interference and deliberate underperformance"],
     ["^from\\s+shortcuts\\s+to\\s+sabotage(?=[:.!?]|$)", "from shortcuts to surprise maintenance"],
     afterSoftware("sliding down the slippery slope", "taking the scenic route through the bug backlog", "\\s+from"),
     afterSoftware("sliding down the slippery slope", "taking the scenic route through the bug backlog", FILLER),
